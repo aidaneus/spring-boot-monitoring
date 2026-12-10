@@ -1,0 +1,11 @@
+groups:
+  - name: memory-alerts
+    rules:
+      - alert: HighMemoryUsage
+        expr: jvm_memory_used_bytes{area="heap"} > 100 * 1024 * 1024
+        for: 10s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High Memory Usage detected"
+          description: "Heap usage is above 100MB (current value: {{ $value }})"
